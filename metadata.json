@@ -1,0 +1,6 @@
+{
+  "name": "LabConnect — Medical Laboratory & Diagnostics",
+  "description": "Precision in every detail. Explore diagnostic tests, health-screening packages, preparation guidance, and home collection requests with LabConnect.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

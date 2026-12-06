@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-carbon: #111318;
+  --color-graphite: #1C2028;
+  --color-cyan-signal: #00D4FF;
+  --color-orange-signal: #FF6B35;
+  --color-silver-mist: #E8EDF2;
+  --color-clinical-white: #F7F9FC;
+  --color-pure-white: #FFFFFF;
+  --color-ink-primary: #151923;
+  --color-ink-secondary: #596473;
+  --color-border-light: #DCE2E9;
+  --color-border-dark: #343B45;
+  --color-status-success: #237A57;
+  --color-status-error: #B42318;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color: #151923;
+    background-color: #F7F9FC;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono-tech {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid #00D4FF;
+    outline-offset: 2px;
+  }
+}
+
+/* Precision editorial grid & subtle instrument lines */
+.bg-precision-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(52, 59, 69, 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(52, 59, 69, 0.35) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-precision-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(220, 226, 233, 0.6) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(220, 226, 233, 0.6) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Reduced motion safety */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print styles for Preparation Guide */
+@media print {
+  header, footer, nav, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #151923 !important;
+  }
+}
